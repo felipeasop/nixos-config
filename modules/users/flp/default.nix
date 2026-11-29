@@ -29,6 +29,7 @@ in
         yazi
 
         onlyoffice
+        thunderbird
         unrar
         qalculate
         multimedia
