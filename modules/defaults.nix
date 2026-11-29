@@ -1,6 +1,9 @@
 # O que todo host, usuário e home recebe por padrão (ver AGENTS.md).
 { den, lib, ... }: {
   den = {
+    # Adota já o fim da transição do Den (2027-01-01): só valem batteries incluídas.
+    migrations.user-host-content.acknowledged = true;
+
     default.includes = with den.aspects; [
       den.batteries.define-user
       essential
