@@ -38,8 +38,6 @@ in
       ];
 
       nixos = {
-        hardware.enableRedistributableFirmware = true;
-
         swapDevices = [
           {
             device = "/swapfile";
