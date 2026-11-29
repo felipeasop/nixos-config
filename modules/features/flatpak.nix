@@ -1,14 +1,11 @@
-{ inputs, lib, ... }: {
+{ inputs, ... }: {
   flake-file.inputs.nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
   den.aspects.flatpak = {
     nixos = {
       imports = [ inputs.nix-flatpak.nixosModules.nix-flatpak ];
 
-      xdg.portal = {
-        enable = true;
-        config.common.default = lib.mkDefault "*";
-      };
+      xdg.portal.enable = true;
 
       services.flatpak = {
         enable = true;

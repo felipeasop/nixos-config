@@ -25,6 +25,7 @@
       nixos = {
         imports = [ inputs.umbriel.nixosModules.default ];
         programs.umbriel.enable = true;
+        xdg.portal.config.umbriel."org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
       };
 
       homeManager = {

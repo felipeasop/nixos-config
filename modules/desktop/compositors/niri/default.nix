@@ -33,6 +33,18 @@
         package = pkgs.niri;
       };
 
+      xdg.portal.config.niri = {
+        default = [
+          "gnome"
+          "gtk"
+          "kde"
+        ];
+        "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
+        "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
+        "org.freedesktop.impl.portal.ScreenCast" = [ "gnome" ];
+        "org.freedesktop.impl.portal.Screenshot" = [ "gnome" ];
+      };
+
       environment.systemPackages = [ pkgs.xwayland-satellite ];
     };
   };
