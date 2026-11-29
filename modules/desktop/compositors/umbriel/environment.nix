@@ -6,6 +6,7 @@
     homeManager = {
       programs.umbriel.settings.environment = {
         ELECTRON_OZONE_PLATFORM_HINT = "auto";
+        NIXOS_OZONE_WL = "1";
         QT_QPA_PLATFORM = "wayland";
         QT_QPA_PLATFORMTHEME = "kde";
         XDG_MENU_PREFIX = "plasma-";
