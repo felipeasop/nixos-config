@@ -29,6 +29,9 @@ in
         yazi
 
         onlyoffice
+        unrar
+        qalculate
+        multimedia
       ];
 
       homeManager = {

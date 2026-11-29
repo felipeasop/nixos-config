@@ -32,9 +32,6 @@
         default-terminal
         default-editor
         default-file-manager
-        unrar
-        qalculate
-        multimedia
         bootloader
         kernel
         kernel-tuning
