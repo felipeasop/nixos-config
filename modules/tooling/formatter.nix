@@ -18,8 +18,6 @@
         deadnix.enable = true;
         statix = {
           enable = true;
-          # Arquivos produzidos por nixos-generate-config não são mantidos
-          # manualmente e podem conter atribuições repetidas legítimas.
           excludes = [ "**/_hardware.nix" ];
         };
         shfmt.enable = true;
