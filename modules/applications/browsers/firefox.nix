@@ -1,4 +1,9 @@
 {
+  default-apps.browser.firefox = {
+    desktopId = "firefox.desktop";
+    privateFlag = "--private-window";
+  };
+
   den.aspects.firefox = {
     homeManager = {
       stylix.targets.firefox = {

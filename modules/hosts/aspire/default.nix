@@ -11,6 +11,15 @@ in
       bootloader = "systemd-boot";
       kernel = "latest";
       browser = "firefox";
+      terminal = "kitty";
+      editor = {
+        terminal = "nvim";
+        graphical = "zed-editor";
+      };
+      file-manager = {
+        terminal = "yazi";
+        graphical = "dolphin";
+      };
       gpus = [ "intel" ];
       ssh.hostKey = ./ssh_host_ed25519_key.pub;
       users.${userName} = { };
@@ -19,6 +28,7 @@ in
     aspects.${hostName} = {
       includes = with den.aspects; [
         laptop
+        firefox
 
         # DEs / WMs
         lxqt

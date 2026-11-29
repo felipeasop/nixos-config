@@ -11,6 +11,15 @@ in
       bootloader = "grub";
       kernel = "cachy";
       browser = "zen-browser";
+      terminal = "kitty";
+      editor = {
+        terminal = "nvim";
+        graphical = "zed-editor";
+      };
+      file-manager = {
+        terminal = "yazi";
+        graphical = "dolphin";
+      };
       gpus = [ "amd" ];
       ssh.deployKey = ./deploy.pub;
       users.${userName} = { };
@@ -20,9 +29,13 @@ in
       includes = with den.aspects; [
         solaar-m650l
 
+        firefox
+        zen-browser
+
         kde
         niri-stack
         umbriel-stack
+
         desktop-apps
 
         { nixos = import ./_hardware.nix; }

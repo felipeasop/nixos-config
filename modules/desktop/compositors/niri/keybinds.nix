@@ -39,15 +39,15 @@
             action.spawn-sh = "noctalia msg session menu";
           };
           "Mod+E" = {
-            hotkey-overlay.title = "File Manager (Yazi)";
+            hotkey-overlay.title = "File Manager (Terminal)";
             action.spawn = [
-              "xdg-terminal-exec"
-              "yazi"
+              "default-file-manager"
+              "--terminal"
             ];
           };
           "Mod+Shift+E" = {
-            hotkey-overlay.title = "File Manager (Dolphin)";
-            action.spawn = [ "dolphin" ];
+            hotkey-overlay.title = "File Manager";
+            action.spawn = [ "default-file-manager" ];
           };
           "Mod+A" = {
             hotkey-overlay.title = "Open Spotify";

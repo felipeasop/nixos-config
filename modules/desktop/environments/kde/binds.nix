@@ -29,12 +29,14 @@
 
           org_kde_powerdevil.powerProfile = "none";
 
-          "services/org.kde.dolphin.desktop"._launch = "Meta+Shift+E";
+          # Meta+Shift+E abre o gerenciador gráfico escolhido no host.
+          "services/org.kde.dolphin.desktop"._launch = "none";
 
           "services/plasma-manager-commands.desktop" = {
             "launch-terminal" = "Meta+Return";
             "launch-foot" = "Meta+Shift+Return";
-            "launch-yazi" = "Meta+E";
+            "launch-file-manager-terminal" = "Meta+E";
+            "launch-file-manager" = "Meta+Shift+E";
             "launch-browser" = "Meta+B";
             "launch-browser-private" = "Meta+Shift+B";
             "launch-calculator" = "Calculator";
@@ -52,10 +54,15 @@
             key = "Meta+Shift+Return";
             command = "foot";
           };
-          "launch-yazi" = {
-            name = "Launch File Manager (Yazi)";
+          "launch-file-manager-terminal" = {
+            name = "Launch File Manager (Terminal)";
             key = "Meta+E";
-            command = "xdg-terminal-exec yazi";
+            command = "default-file-manager --terminal";
+          };
+          "launch-file-manager" = {
+            name = "Launch File Manager";
+            key = "Meta+Shift+E";
+            command = "default-file-manager";
           };
           "launch-browser" = {
             name = "Launch Browser";

@@ -21,8 +21,8 @@
         "Mod+Shift+B" = "spawn default-browser --private";
         "Mod+Alt+L" = "spawn noctalia msg session lock";
         "Mod+Shift+Q" = "spawn noctalia msg session menu";
-        "Mod+E" = "spawn xdg-terminal-exec yazi";
-        "Mod+Shift+E" = "spawn dolphin";
+        "Mod+E" = "spawn default-file-manager --terminal";
+        "Mod+Shift+E" = "spawn default-file-manager";
         "Mod+A" = "spawn spotify";
         "Mod+Shift+S" = "spawn steam";
         "Mod+Z" = "spawn zeditor";

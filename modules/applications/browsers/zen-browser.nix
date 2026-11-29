@@ -7,6 +7,11 @@
     };
   };
 
+  default-apps.browser.zen-browser = {
+    desktopId = "zen-beta.desktop";
+    privateFlag = "--private-window";
+  };
+
   den.aspects.zen-browser = {
     homeManager = {
       imports = [ inputs.zen-browser.homeModules.beta ];

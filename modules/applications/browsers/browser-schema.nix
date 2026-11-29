@@ -1,27 +1,45 @@
-{ den, lib, ... }:
+{ config, lib, ... }:
 let
-  browsers = {
-    zen-browser = {
-      desktopId = "zen-beta.desktop";
-      privateFlag = "--private-window";
-    };
-    firefox = {
-      desktopId = "firefox.desktop";
-      privateFlag = "--private-window";
-    };
-  };
+  browsers = config.default-apps.browser;
+
+  # Aspecto incluído: liga programs.<program>, ou, sem essa opção, instala um pacote com esse nome.
+  included =
+    hmConfig: program:
+    if hmConfig.programs ? ${program} then
+      hmConfig.programs.${program}.enable
+    else
+      lib.any (p: lib.getName p == program) hmConfig.home.packages;
 in
 {
-  den = {
+  options.default-apps.browser = lib.mkOption {
+    type = lib.types.attrsOf (
+      lib.types.submodule (
+        { name, ... }:
+        {
+          options = {
+            desktopId = lib.mkOption { type = lib.types.str; };
+            privateFlag = lib.mkOption { type = lib.types.str; };
+            program = lib.mkOption {
+              type = lib.types.str;
+              default = name;
+              description = "Nome em programs.<nome> do Home Manager; sem essa opção, procura um pacote com esse nome em home.packages.";
+            };
+          };
+        }
+      )
+    );
+    default = { };
+    description = "Navegadores que podem ser o principal.";
+  };
+
+  config.den = {
     schema.host.options.browser = lib.mkOption {
       type = lib.types.enum (lib.attrNames browsers);
-      description = "Navegador principal: instalado e padrão para links e atalhos.";
+      description = "Navegador padrão do sistema (deve ser incluído).";
     };
 
     aspects.default-browser = { host, ... }: {
       provides.to-users = {
-        includes = [ den.aspects.${host.browser} ];
-
         homeManager =
           {
             config,
@@ -31,11 +49,18 @@ in
           }:
           let
             browser = browsers.${host.browser};
-            exe = lib.getExe config.programs.${host.browser}.finalPackage;
+            exe = lib.getExe config.programs.${browser.program}.finalPackage;
             # Mesmo --name do .desktop, para a barra de tarefas associar a janela ao ícone.
             launch = "${exe} --name ${lib.removeSuffix ".desktop" browser.desktopId}";
           in
           {
+            assertions = [
+              {
+                assertion = included config browser.program;
+                message = "browser = \"${host.browser}\", mas o aspecto ${host.browser} não foi incluído.";
+              }
+            ];
+
             xdg.mimeApps = {
               enable = true;
               defaultApplications = lib.genAttrs [

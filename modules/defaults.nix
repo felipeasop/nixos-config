@@ -29,6 +29,9 @@
         audio
         graphical
         default-browser
+        default-terminal
+        default-editor
+        default-file-manager
         unrar
         qalculate
         multimedia

@@ -1,4 +1,6 @@
 {
+  default-apps.editor.graphical.zed-editor.desktopId = "dev.zed.Zed.desktop";
+
   den.aspects.zed-editor = {
     homeManager = { lib, pkgs, ... }: {
       stylix.targets.zed = {

@@ -11,6 +11,15 @@ in
       bootloader = "systemd-boot";
       kernel = "cachy";
       browser = "zen-browser";
+      terminal = "kitty";
+      editor = {
+        terminal = "nvim";
+        graphical = "zed-editor";
+      };
+      file-manager = {
+        terminal = "yazi";
+        graphical = "dolphin";
+      };
       gpus = [
         "intel"
         "nvidia"
@@ -23,6 +32,7 @@ in
     aspects.${hostName} = {
       includes = with den.aspects; [
         laptop
+        zen-browser
 
         kde
         niri-stack

@@ -17,6 +17,7 @@
       lazygit
 
       # Editors / IDEs
+      nvim
       zed-editor
     ];
   };
