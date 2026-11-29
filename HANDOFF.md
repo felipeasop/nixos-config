@@ -1,56 +1,55 @@
 # HANDOFF
 
-Last updated: 2026-11-21 UTC
+Last updated: 2026-11-29 00:20 UTC
 
 ## Estado atual
 
-- Hosts declaram `bootloader`, `kernel`, `browser` e `gpus` (obrigatórios, nos
-  `*-schema.nix`). `desktop`: KDE, Niri, Umbriel, `desktop-apps`, CachyOS,
-  Zen, AMD. `aspire` (i3, 4 GiB DDR3): LXQt, Niri, Firefox, Intel.
-- `nitro` (i5-13420H + RTX 4050) em `hosts/nitro/_default.nix`, cópia do
-  template; o `_` o deixa fora até existir `_hardware.nix`.
-- Caches: nix-community, nyx, umbriel, noctalia; o cache.nixos.org vem do
-  módulo do NixOS e o niri.cachix.org está desligado (`pkgs.niri`).
-- SSH por opção de host (`features/ssh.nix`): aspire servidor, desktop
-  cliente. Deploy do aspire: `nh os switch ~/nixos-config -H aspire
-  --target-host root@aspire.local`. Não há gerenciamento de segredos.
-- Stylix: `stylix.nix` só tem o mecanismo; o tema (Everforest dark soft) é
-  do `flp`, que o manda ao host pelo `nixos`.
-- Enxugamento do closure: Prism só com JDK 21 e 25; Orca e speech-dispatcher
-  desligados; LibreOffice trocado pelo OnlyOffice (homeManager, fontes do
-  Stylix e Liberation no FHS). Papéis de parede do Plasma ficam.
-- `features/printing.nix` (CUPS, ipp-usb, drivers comentados) existe, mas
-  nenhum host o inclui; o aspire ainda liga a impressão pelo `lxqt`.
-- Estudos (orange, pgadmin) ficam no `desktop-apps`, fora do aspire.
-- Checks e dry-runs só quando o usuário pedir (AGENTS.md).
-- Pendente do usuário, sem commit: `fastfetch/config.json` (cores da logo).
+Tudo abaixo está no working tree, **sem commit e sem validação** (sem flake
+check nem dry-run; só nixfmt/deadnix nos arquivos alterados). `nh os switch`
+falhou por `stylix` indefinido: arquivos novos estavam fora do git
+(`git add -N` já feito em `editors/nvim/`, `features/hardware/` e
+`features/graphical/stylix.nix`; não testado).
 
-## Custo de atualização
-
-- `.envrc` usa `nix_direnv_manual_reload`; `nix-direnv-reload` ao mudar o
-  lock. Após o `cleanup`, o `flake check --no-build` falha até um dry-run
-  baixar o esquema do Stylix.
-- chaotic, noctalia e umbriel mantêm o nixpkgs próprio (`flake-duplicates`).
-
-## Decisões adiadas
-
-- Host headless: tirar `graphical` da base; dois usuários com temas
-  diferentes conflitariam no tema do sistema.
-- Secure Boot (lanzaboote): exige criar e registrar chaves no firmware.
-- Aspecto `study` separado do `desktop-apps` para o aspire (Orange,
-  Postgres nativo, `pgcli` no lugar do pgAdmin).
+- Swap: só zram de 100%, zswap desligado; desktop sem swap no SSD; aspire
+  mantém o `/swapfile`. Mesa 26.2.6 fixado no desktop (`nixpkgs-mesa`).
+- `essential/` em pastas; `security` distribuído (`sudo-rs` no essential,
+  keyring no `graphical`); `ssh` em `system/`; `features/hardware/` e
+  `features/graphical/`. `controllers`, gamescope, tmux, arduino, LXQt e
+  Cosmic removidos.
+- Sistema: canais desligados, nftables, `/tmp` limpo no boot, nix-daemon
+  idle, sem fail2ban, mDNS anunciado só por servidor SSH. Deploy segue como
+  root. Keyring testado: o PAM do login (substack do SDDM) sobe o daemon;
+  a parte do Home Manager não fazia falta.
+- Schemas de app (`browser`, `terminal`, `editor`, `file-manager`) com
+  cadastro `default-apps.<categoria>` em cada app; `stateVersion` por
+  host/home; `template/` só com marcadores.
+- AGENTS reestruturado com base na doc do Claude Code, no guia de prompting
+  da Anthropic e no post do GitHub sobre AGENTS.md: *Boundaries*
+  (Always/Ask first/Never), *Commands*, seção de code smells (novas:
+  duplicate code, hardcoded data, large module), regra de commits
+  esclarecida; um bullet por linha (118 linhas).
+- Decisões do usuário: aspire fica sem gerenciador de login e com `# lxqt`;
+  `nix-ld.nix` fica (conflita com a regra nova do padrão do upstream);
+  Vencord, `fastfetch/config.json` e Firefox no desktop ficam como estão;
+  papéis de parede `daisy*.jpg` fora dos commits.
 
 ## Próximas ações
 
-1. `nh os switch` no desktop com o lock novo e as mudanças de closure.
-2. Mover a impressão do `lxqt` para o aspecto `printing` nos hosts.
-3. Ativar o nitro: gerar `_hardware.nix`, confirmar bus IDs (`lspci -D`),
-   renomear `_default.nix` e gerar a chave de deploy.
+1. Rodar `nix flake check` e dry-run dos três hosts; refazer o plano de
+   commits (14 montados na sessão, agora dividindo `defaults.nix`, hosts e
+   flake por objetivo) e aprovar; reescrever este arquivo no último commit.
+2. Após o switch: reboot (zswap), apagar canais antigos
+   (`/nix/var/nix/profiles/per-user/root/channels*`, `~/.nix-defexpr`),
+   testar rede do Podman com nftables, `aspire.local` e o keyring no niri
+   (`busctl --user status org.freedesktop.secrets`), conferir `launch-yazi`
+   duplicado no KDE, apagar `backup/pre-nix-fixes-2026-11-23`.
 
-## Blockers
+## Blockers e pendentes
 
-Nitro: com `enable32Bit` (Steam), o módulo NVIDIA adiciona EGL i686 fora
-dos caches. Opções: esperar o cache, aceitar compilar, ou tirar só essas
-EGL 32 bits.
+- Nitro: gerar `_hardware.nix`, confirmar bus IDs; EGL i686 da NVIDIA fora
+  dos caches com `enable32Bit`.
+- KWin/SDDM no amdgpu (RGBA8888, KDE bugs 528374/528701): contorno não
+  testado `KWIN_FORCE_SW_CURSOR=1`.
+- LUKS (na próxima reinstalação dos notebooks) e lanzaboote ficam para depois.
 
 Nenhum segredo foi adicionado aos arquivos rastreados.
