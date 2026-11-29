@@ -13,7 +13,7 @@
   };
 
   den.aspects.zen-browser = {
-    homeManager = {
+    homeManager = { pkgs, ... }: {
       imports = [ inputs.zen-browser.homeModules.beta ];
 
       stylix.targets.zen-browser = {
@@ -23,6 +23,19 @@
 
       programs.zen-browser = {
         enable = true;
+
+        # O SVG traz a margem de ícone do macOS; o recorte o deixa do tamanho dos demais.
+        icon =
+          pkgs.runCommand "zen-color-coral.svg"
+            {
+              src = pkgs.fetchurl {
+                url = "https://raw.githubusercontent.com/zen-browser/branding-archive/fad9cfe9346a5bfe6c181f94014143978c9c233b/Official/SVG/Zen-Color-Coral.svg";
+                hash = "sha256-6VR8UMqImhhbZrYJXideXpEDFOsEUR330D8D0QmhD80=";
+              };
+            }
+            ''
+              substitute $src $out --replace-fail 'viewBox="0 0 1024 1024"' 'viewBox="82 82 860 860"'
+            '';
 
         policies = {
           DisableAppUpdate = true; # Nix já gerencia updates
@@ -80,15 +93,9 @@
               icon = "🦣";
             };
 
-            "Tux" = {
-              id = "465c6cc6-5087-4816-9005-70eacb3f45c1";
-              position = 2000;
-              icon = "🐧";
-            };
-
             "Projetos" = {
               id = "f347ce01-3e2d-45d7-b13d-dd9544964b60";
-              position = 3000;
+              position = 2000;
               icon = "🫡";
             };
 
