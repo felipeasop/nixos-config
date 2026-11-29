@@ -6,7 +6,7 @@ let
       polarity = "dark";
 
       cursor = {
-        name = "breeze_cursors";
+        name = "Breeze_Light";
         package = pkgs.kdePackages.breeze;
         size = 24;
       };
