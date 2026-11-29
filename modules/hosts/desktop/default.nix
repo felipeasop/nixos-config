@@ -40,6 +40,11 @@ in
 
         { nixos = import ./_hardware.nix; }
       ];
+
+      nixos = { lib, ... }: {
+        # Só zram: o swap no SSD SATA causou travadas de segundos no teste de pressão de memória.
+        swapDevices = lib.mkForce [ ];
+      };
     };
   };
 }
