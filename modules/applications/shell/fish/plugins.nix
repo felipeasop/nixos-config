@@ -12,7 +12,6 @@
               "autopair"
               "fzf-fish"
               "done"
-              "sponge"
             ];
 
         interactiveShellInit = ''
