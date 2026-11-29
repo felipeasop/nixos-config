@@ -10,10 +10,16 @@
     };
     den.url = "github:denful/den";
     flake-file.url = "github:denful/flake-file";
-    flake-parts.url = "github:hercules-ci/flake-parts";
+    flake-parts = {
+      url = "github:hercules-ci/flake-parts";
+      inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        flake-compat.follows = "";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -32,6 +38,7 @@
       url = "github:4evy/nixcord";
       inputs = {
         home-manager.follows = "home-manager";
+        nix-darwin.follows = "";
         nixpkgs.follows = "nixpkgs";
         nixpkgs-ci.follows = "nixpkgs";
         nixpkgs-packages.follows = "nixpkgs";
@@ -50,7 +57,11 @@
     stylix = {
       url = "github:nix-community/stylix";
       inputs = {
+        base16-helix.follows = "";
+        base16-vim.follows = "";
+        firefox-gnome-theme.follows = "";
         flake-parts.follows = "flake-parts";
+        gnome-shell.follows = "";
         nixpkgs.follows = "nixpkgs";
       };
     };

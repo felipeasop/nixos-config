@@ -32,6 +32,12 @@ in
     inputs = {
       nixpkgs.follows = "nixpkgs";
       flake-parts.follows = "flake-parts";
+
+      # Só servem a alvos que esta config não liga (Helix, Vim, GNOME e o tema GNOME do Firefox).
+      base16-helix.follows = "";
+      base16-vim.follows = "";
+      gnome-shell.follows = "";
+      firefox-gnome-theme.follows = "";
     };
   };
 

@@ -5,7 +5,10 @@
 
       den.url = "github:denful/den";
       flake-file.url = "github:denful/flake-file";
-      flake-parts.url = "github:hercules-ci/flake-parts";
+      flake-parts = {
+        url = "github:hercules-ci/flake-parts";
+        inputs.nixpkgs-lib.follows = "nixpkgs";
+      };
       import-tree.url = "github:denful/import-tree";
 
       home-manager = {

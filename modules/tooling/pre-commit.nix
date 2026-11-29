@@ -1,7 +1,11 @@
 { inputs, ... }: {
   flake-file.inputs.git-hooks = {
     url = "github:cachix/git-hooks.nix";
-    inputs.nixpkgs.follows = "nixpkgs";
+    inputs = {
+      nixpkgs.follows = "nixpkgs";
+      # Só serve ao uso sem flakes (default.nix e shell.nix).
+      flake-compat.follows = "";
+    };
   };
 
   imports = [ inputs.git-hooks.flakeModule ];

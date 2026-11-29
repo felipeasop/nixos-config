@@ -2,13 +2,15 @@
   flake-file.inputs = {
     nixcord = {
       url = "github:4evy/nixcord";
-      # Os demais só servem ao CI, devShells e packages do nixcord, que esta config não usa.
+      # Os demais só servem ao CI, devShells e packages do nixcord, que esta config não usa;
+      # o nix-darwin, só ao macOS.
       inputs = {
         nixpkgs.follows = "nixpkgs";
         nixpkgs-ci.follows = "nixpkgs";
         nixpkgs-packages.follows = "nixpkgs";
         home-manager.follows = "home-manager";
         treefmt-nix.follows = "treefmt-nix";
+        nix-darwin.follows = "";
       };
     };
   };
