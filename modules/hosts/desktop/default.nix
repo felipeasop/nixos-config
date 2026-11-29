@@ -7,6 +7,7 @@ in
 {
   den = {
     hosts.${system}.${hostName} = {
+      stateVersion = "26.05";
       bootloader = "grub";
       kernel = "cachy";
       browser = "zen-browser";

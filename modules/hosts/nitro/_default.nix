@@ -7,6 +7,7 @@ in
 {
   den = {
     hosts.${system}.${hostName} = {
+      stateVersion = "26.05";
       bootloader = "systemd-boot";
       kernel = "cachy";
       browser = "zen-browser";

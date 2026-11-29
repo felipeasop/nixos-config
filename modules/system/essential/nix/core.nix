@@ -11,11 +11,8 @@
           ...
         }:
         {
-          home = {
-            stateVersion = if osConfig != null then osConfig.system.stateVersion else "26.05";
-            # Em host NixOS o nh já vem do programs.nh do sistema.
-            packages = lib.optional (osConfig == null) pkgs.nh;
-          };
+          # Em host NixOS o nh já vem do programs.nh do sistema.
+          home.packages = lib.optional (osConfig == null) pkgs.nh;
 
           # Só comandos legados sem flake (nix-shell -p, nix-env); `nix run nixpkgs#pkg` segue puro e recusa unfree.
           xdg.configFile."nixpkgs/config.nix".text = ''
@@ -24,7 +21,6 @@
         };
 
       nixos = {
-        system.stateVersion = "26.05";
         imports = [ inputs.home-manager.nixosModules.default ];
         nixpkgs.config.allowUnfree = true;
         home-manager = {

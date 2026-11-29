@@ -13,6 +13,7 @@
 
     schema = {
       home.includes = with den.aspects; [
+        home-state-version
         stylix
         {
           homeManager = {
@@ -24,6 +25,7 @@
       host.includes = with den.aspects; [
         den.batteries.hostname
         den.batteries.user-aspects
+        state-version
         audio
         graphical
         default-browser
@@ -40,7 +42,10 @@
 
       user = {
         classes = lib.mkDefault [ "homeManager" ];
-        includes = [ den.batteries.host-aspects ];
+        includes = with den.aspects; [
+          den.batteries.host-aspects
+          user-state-version
+        ];
       };
     };
   };

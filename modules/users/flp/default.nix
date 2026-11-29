@@ -11,8 +11,8 @@ let
 in
 {
   den = {
-    # Home standalone para Nix fora do NixOS; em host NixOS o flp já vem integrado.
-    homes.x86_64-linux.flp = { };
+    # Define versão apenas do home standalone
+    homes.x86_64-linux.flp.stateVersion = "26.05";
 
     aspects.flp = {
       includes = with den.aspects; [
