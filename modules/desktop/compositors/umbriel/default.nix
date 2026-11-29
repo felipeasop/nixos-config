@@ -1,9 +1,8 @@
-# Docs oficiais: https://docs.noctalia.dev/umbriel/ (referência completa em
-# examples/config.toml do repositório). Cada arquivo leva o nome da seção de
-# `programs.umbriel.settings` que define, espelhando o niri. Os valores são os
-# padrões do Umbriel, exceto onde reproduzem o niri; o que o niri não tem fica
-# comentado, e o que falta em relação a ele está anotado no arquivo da seção.
-# O config.toml gerado substitui o do pacote por inteiro, inclusive os atalhos.
+# Docs oficiais: https://docs.noctalia.dev/umbriel/
+# Referência completa: https://github.com/noctalia-dev/umbriel/examples/config.toml
+#
+# Os valores são os padrões do Umbriel, exceto onde reproduzem o niri
+# O que o niri não tem fica comentado
 { inputs, ... }: {
   flake-file.inputs.umbriel.url = "github:noctalia-dev/umbriel/cachix";
 

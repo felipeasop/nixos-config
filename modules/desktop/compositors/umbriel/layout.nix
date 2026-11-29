@@ -8,9 +8,9 @@
         mode = "scrolling"; # "scrolling", "dwindle", "master" ou "stacking"
         gap = 6;
         extent_presets = [
-          0.33333
-          0.5
-          0.66667
+          (1.0 / 3.0)
+          (1.0 / 2.0)
+          (2.0 / 3.0)
         ];
         new_exits_fullscreen = [ ]; # "tiled", "floating", "pinned" ou "all"
         client_maximize = "column"; # "column" ou "edges"
@@ -23,7 +23,7 @@
         };
 
         scrolling = {
-          default_extent_fraction = 0.5;
+          default_extent_fraction = 1.0 / 2.0;
           center_underfull_strip = true;
           center_focused = "never";
           center_on_overview_select = false;

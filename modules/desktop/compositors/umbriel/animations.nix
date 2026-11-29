@@ -1,6 +1,6 @@
 # https://docs.noctalia.dev/umbriel/animation/
-# Springs do niri viram "spring:<damping-ratio>,<stiffness>"; os easings viram
-# curvas Bézier (ease-out-quad e ease-out-cubic). Sem equivalente:
+#
+# Sem equivalente:
 # horizontal-view-movement (a rolagem segue windows_move),
 # config-notification-open-close e screenshot-ui-open.
 {

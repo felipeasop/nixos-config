@@ -5,8 +5,7 @@
       programs.umbriel.settings = {
         include = {
           files = [ ];
-          # Tema gerado pelo Noctalia (Settings → Templates → Compositors → Umbriel);
-          # substituiria as cores do Stylix em appearance.nix.
+          # Tema gerado pelo Noctalia deixado vazio para não conflitar com Stylix
           optional.files = [ ];
         };
 

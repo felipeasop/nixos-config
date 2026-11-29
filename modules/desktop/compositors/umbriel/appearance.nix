@@ -1,9 +1,5 @@
 # https://docs.noctalia.dev/umbriel/appearance/
 # Sem target do Stylix: as cores vêm de config.lib.stylix, como no niri.
-# Faltam em relação ao niri: cor de urgente na borda (só existe nas abas),
-# `background-color = "transparent"` e `clip-to-geometry` (o Umbriel sempre
-# recorta pelo corner_radius). A borda aceita só inteiros: o focus-ring de 1.5
-# do niri vira 2.
 {
   den.aspects.umbriel = {
     homeManager = { config, ... }: {
@@ -15,6 +11,8 @@
         {
           appearance = {
             prefer_no_csd = true;
+            # A borda aceita só inteiros: o focus-ring de 1.5
+            # do niri vira 2
             border_width = 2;
             outer_border_width = 0;
             corner_radius = 8; # niri: geometry-corner-radius em rules.nix
