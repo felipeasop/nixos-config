@@ -2,6 +2,10 @@
   den.aspects.essential = {
     nixos = {
       nix = {
+        channel.enable = false;
+        # Builds cedem CPU e disco para a sessão gráfica.
+        daemonCPUSchedPolicy = "idle";
+        daemonIOSchedClass = "idle";
         settings = {
           experimental-features = [
             "nix-command"
