@@ -14,6 +14,7 @@
     schema = {
       home.includes = with den.aspects; [
         home-state-version
+        wallpaper
         stylix
         {
           homeManager = {
@@ -45,6 +46,7 @@
         includes = with den.aspects; [
           den.batteries.host-aspects
           user-state-version
+          wallpaper
         ];
       };
     };

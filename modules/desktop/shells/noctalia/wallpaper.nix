@@ -1,6 +1,6 @@
-{ inputs, ... }: {
+{
   den.aspects.noctalia = {
-    homeManager = {
+    homeManager = { config, lib, ... }: {
       programs.noctalia.settings = {
         wallpaper = {
           enabled = true;
@@ -19,10 +19,6 @@
           transition_on_startup = false;
           per_monitor_directories = false;
 
-          directory = builtins.path {
-            path = "${inputs.self}/assets/wallpaper";
-            name = "wallpaper";
-          };
           # directory_light = "";
           # directory_dark  = "";
 
@@ -32,6 +28,11 @@
             order = "random";
             recursive = true;
           };
+        }
+        # O mesmo sorteio do boot que os outros ambientes usam (features/graphical/wallpaper.nix).
+        // lib.optionalAttrs (config.wallpaper.directory != null) {
+          directory = config.wallpaper.directory;
+          default.path = config.wallpaper.current;
         };
 
         backdrop = {

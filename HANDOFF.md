@@ -1,6 +1,6 @@
 # HANDOFF
 
-Last updated: 2026-11-29 01:40 UTC
+Last updated: 2026-11-29 02:08 UTC
 
 ## Estado atual
 
@@ -23,8 +23,9 @@ Last updated: 2026-11-29 01:40 UTC
 - `nix flake check --no-build` falha por IFD do Stylix; o AGENTS.md usa o
   dry-run dos hosts como checagem.
 - Decisões do usuário: aspire sem gerenciador de login e com `# lxqt`;
-  `nix-ld.nix` fica; Vencord no Discord; papéis de parede `daisy*.jpg`
-  fora dos commits.
+  `nix-ld.nix` fica; Vencord no Discord; um papel de parede de
+  `assets/wallpaper/` sorteado por boot (`features/graphical/wallpaper.nix`) e o
+  avatar `~/.face` valem para KDE, niri e Umbriel; o SDDM fica fora.
 
 ## Próximas ações
 
@@ -33,8 +34,10 @@ Last updated: 2026-11-29 01:40 UTC
 2. Após o switch: apagar canais antigos
    (`/nix/var/nix/profiles/per-user/root/channels*`, `~/.nix-defexpr`),
    testar rede do Podman com nftables, `aspire.local`, o keyring no niri
-   (`busctl --user status org.freedesktop.secrets`) e `launch-yazi`
-   duplicado no KDE.
+   (`busctl --user status org.freedesktop.secrets`), `launch-yazi`
+   duplicado no KDE e o papel de parede: apagar `[wallpaper.default]`,
+   `[wallpaper.last]` e `[wallpaper.monitors.*]` de
+   `~/.local/state/noctalia/settings.toml`, que vencem o sorteio.
 3. Se as falhas da GPU voltarem: anotar app e horário
    (`journalctl -k | grep -E 'GPU fault|ring .* timeout'`) e decidir entre
    testar o kernel `latest` e um teste de VRAM (`memtest_vulkan`).

@@ -8,6 +8,10 @@ let
     path = "${inputs.self}/assets/avatar/margarida.jpg";
     name = "margarida.jpg";
   };
+  wallpapers = builtins.path {
+    path = "${inputs.self}/assets/wallpaper";
+    name = "wallpaper";
+  };
 in
 {
   den = {
@@ -37,6 +41,7 @@ in
 
       homeManager = {
         home.file.".face".source = avatar;
+        wallpaper.directory = wallpapers;
 
         programs = {
           git = {

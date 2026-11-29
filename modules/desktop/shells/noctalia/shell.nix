@@ -2,6 +2,9 @@
   den.aspects.noctalia = {
     homeManager = {
       programs.noctalia.settings.shell = {
+        # O mesmo avatar do SDDM e do Plasma; o Noctalia também o grava no AccountsService.
+        avatar_path = "~/.face";
+
         time_format = "{:%H:%M}";
         date_format = "%A, %x";
 

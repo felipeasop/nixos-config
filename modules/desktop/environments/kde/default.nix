@@ -20,11 +20,16 @@
       environment.plasma6.excludePackages = with pkgs.kdePackages; [ discover ];
     };
 
-    homeManager = { lib, ... }: {
+    homeManager = { config, lib, ... }: {
       imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
 
       programs.plasma = {
         enable = true;
+        # O mesmo sorteio do boot que os outros ambientes usam (features/graphical/wallpaper.nix).
+        workspace.wallpaper = lib.mkIf (config.wallpaper.directory != null) config.wallpaper.current;
+        kscreenlocker.appearance.wallpaper = lib.mkIf (
+          config.wallpaper.directory != null
+        ) config.wallpaper.current;
         session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
         configFile = {
           krunnerrc.Plugins.krunner_appstreamEnabled = false;
