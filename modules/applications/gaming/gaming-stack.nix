@@ -11,7 +11,6 @@ let
     r2modman
 
     # Desempenho e monitoramento
-    gamescope
     mangohud
     gamemode
 
@@ -19,9 +18,6 @@ let
     steam
     sober # Roblox
     prismlauncher # Minecraft
-
-    # Controles
-    controllers
   ];
 in
 {

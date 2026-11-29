@@ -31,7 +31,7 @@ in
         firefox
 
         # DEs / WMs
-        lxqt
+        # lxqt
         niri-stack
 
         { nixos = import ./_hardware.nix; }

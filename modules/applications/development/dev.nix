@@ -5,7 +5,6 @@
       direnv
       fastfetch
       cli
-      tmux
 
       # Terminal emulator
       kitty
