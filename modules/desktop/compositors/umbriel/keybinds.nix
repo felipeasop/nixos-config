@@ -6,8 +6,7 @@
 # - não há center-visible-columns (Mod+Shift+C do niri);
 # - consume/expel do niri viram window-consume-from-right e
 #   window-consume-or-expel-right;
-# - o script niri-move-window-to-new-workspace (Mod+Ctrl+Alt+*) não tem
-#   equivalente: falta uma ação que mova o workspace para uma posição.
+# - mover para um novo workspace (Mod+Ctrl+Alt+*) fica em move-to-new-workspace.nix.
 {
   den.aspects.umbriel = {
     homeManager = {
