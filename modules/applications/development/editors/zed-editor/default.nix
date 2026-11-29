@@ -23,7 +23,20 @@
           ui_font_family = "JetBrainsMono Nerd Font";
           buffer_font_size = 14;
           ui_font_size = 14;
+
+          soft_wrap = "editor_width"; # Texto quebra linha quando é muito grande
         };
+
+        userKeymaps = [
+          {
+            context = "Workspace";
+            bindings = {
+              # Rebind para atalhos úteis que não funcionam com ABNT2
+              "ctrl-'" = "terminal_panel::Toggle";
+              "ctrl-\"" = "workspace::NewTerminal";
+            };
+          }
+        ];
       };
     };
   };
