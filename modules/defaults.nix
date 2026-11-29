@@ -27,7 +27,6 @@
         unrar
         qalculate
         multimedia
-        security
         bootloader
         kernel
         kernel-tuning
