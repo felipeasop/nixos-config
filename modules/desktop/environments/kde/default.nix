@@ -26,7 +26,10 @@
       programs.plasma = {
         enable = true;
         session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
-        configFile.krunnerrc.Plugins.krunner_appstreamEnabled = false;
+        configFile = {
+          krunnerrc.Plugins.krunner_appstreamEnabled = false;
+          baloofilerc."Basic Settings".Indexing-Enabled = false;
+        };
         # Ao acordar o monitor, a restauração do brilho por DDC/CI falha e o valor real diverge do mostrado.
         powerdevil.AC.dimDisplay.enable = false;
       };
