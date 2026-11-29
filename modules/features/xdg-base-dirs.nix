@@ -21,6 +21,7 @@
           # Para o xdg-ninja: caminhos sem alternativa XDG ou que apps antigos só leem ali.
           configFile."xdg-ninja/ignore".text = ''
             .pki
+            .profile
             .ssh
             .themes
             .Xresources
