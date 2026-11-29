@@ -42,10 +42,10 @@ in
                 };
               };
 
-              fail2ban = {
-                enable = true;
-                maxretry = 5;
-                bantime = "1h";
+              # Anuncia <host>.local para o deploy achar o servidor em qualquer rede local.
+              avahi.settings.publish = {
+                disable-publishing = false;
+                publish-addresses = true;
               };
             };
 
