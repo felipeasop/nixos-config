@@ -16,6 +16,11 @@
   };
 
   den.aspects.discord = {
+    # O wrapper do Discord liga o speech-dispatcher sem esta variável.
+    nixos = {
+      environment.sessionVariables.NIXOS_SPEECH = "False";
+    };
+
     homeManager = { ... }: {
       imports = [ inputs.nixcord.homeModules.nixcord ];
 
@@ -25,7 +30,7 @@
         enable = true;
 
         discord = {
-          equicord.enable = true;
+          vencord.enable = true;
           krisp.enable = true;
 
           settings = {
@@ -49,35 +54,23 @@
 
           plugins = {
             # Correções de conteúdo e navegação
-            fixYoutubeEmbeds.enable = true;
-            fixSpotifyEmbeds.enable = true;
-            validReply.enable = true;
-            validUser.enable = true;
             fullSearchContext.enable = true;
             messageLinkEmbeds.enable = true;
-            unsuppressEmbeds.enable = true;
             unindent.enable = true;
+            validReply.enable = true;
+            validUser.enable = true;
 
             # Interface e mídia
-            betterGifAltText.enable = true;
             betterSettings.enable = true;
             betterSessions.enable = true;
             copyFileContents.enable = true;
             imageZoom.enable = true;
-            keepCurrentChannel.enable = true;
-            pictureInPicture.enable = true;
             replyTimestamp.enable = true;
             viewIcons.enable = true;
-            voiceMessages.enable = true;
 
             # QOL
             clearUrls.enable = true;
-            crashHandler.enable = true;
-            noOnboardingDelay.enable = true;
-            noTrack.enable = true;
             noTypingAnimation.enable = true;
-            youtubeAdblock.enable = true;
-            musicControls.enable = true;
           };
         };
       };
