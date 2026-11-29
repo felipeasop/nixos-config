@@ -1,6 +1,31 @@
+let
+  # Programas do `ask` também pedem confirmação quando chamados via nixpkgs#.
+  askedPackages = [
+    "sudo*"
+    "nixos-rebuild*"
+    "nixos-install-tools"
+    "nh"
+    "home-manager"
+    "nix"
+    "nodejs*"
+    "uv"
+    "pipx"
+    "go"
+    "go_*"
+    "curl*"
+    "wget*"
+    "xh"
+  ];
+  askedViaNixpkgs = builtins.concatMap (pkg: [
+    "Bash(nix run nixpkgs#${pkg} *)"
+    "Bash(nix shell nixpkgs#${pkg} *)"
+  ]) askedPackages;
+in
 {
   den.aspects.claude-code = {
-    homeManager = { config, ... }: {
+    homeManager = { config, pkgs, ... }: {
+      home.packages = [ pkgs.wl-clipboard ];
+
       programs.claude-code = {
         enable = true;
         configDir = "${config.xdg.configHome}/claude";
@@ -63,7 +88,8 @@
               "Bash(curl *)"
               "Bash(wget *)"
               "Bash(xh *)"
-            ];
+            ]
+            ++ askedViaNixpkgs;
             deny = [
               "Edit(~/nixos-config/flake.nix)"
               "Edit(~/nixos-config/flake.lock)"
