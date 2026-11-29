@@ -42,6 +42,9 @@ in
       ];
 
       nixos = { lib, ... }: {
+        # Por id: com dois discos, /dev/sdX pode trocar entre boots.
+        boot.loader.grub.devices = [ "/dev/disk/by-id/ata-SanDisk_SSD_PLUS_1000GB_24045R803048" ];
+
         # Só zram: o swap no SSD SATA causou travadas de segundos no teste de pressão de memória.
         swapDevices = lib.mkForce [ ];
       };
