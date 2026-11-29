@@ -28,6 +28,7 @@ in
     aspects.${hostName} = {
       includes = with den.aspects; [
         laptop
+        printing
         firefox
 
         # DEs / WMs
