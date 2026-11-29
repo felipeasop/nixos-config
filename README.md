@@ -233,8 +233,8 @@ Um aspect que manda config do host para os usuários:
 
 ## Novo host
 
-1. Copie `modules/hosts/template/` para `modules/hosts/<novo-host>/` e ajuste `hostName`, `kernel`, `browser`, `gpus` e os aspects
-2. Na máquina, gere o `_hardware.nix` com `nixos-generate-config --show-hardware-config` ou copie o existente em `/etc/nixos/hardware-configuration.nix`
-3. Renomeie `_default.nix` para `default.nix`, rode `git add` e `./bootstrap.sh <novo-host>`
+1. Na máquina, gere o `_hardware.nix` com `nixos-generate-config --show-hardware-config` ou copie o existente em `/etc/nixos/hardware-configuration.nix` para `modules/hosts/<novo-host>/`
+2. Copie [`template/host/default.nix`](template/host/default.nix) para a mesma pasta e ajuste `hostName`, `stateVersion` (a versão do NixOS instalada, nunca mudada depois), `kernel`, `browser`, `terminal`, `editor`, `file-manager`, `gpus` e os aspects (os apps escolhidos também entram nos `includes`, do host ou do usuário)
+3. Rode `git add` e `./bootstrap.sh <novo-host>`
 
-Para Nix fora do NixOS, o modelo é [`modules/hosts/template/_home.nix`](modules/hosts/template/_home.nix) (`den.homes`), aplicado com `nh home switch`.
+Um usuário novo começa por [`template/user/`](template/user/): aspecto, tema do Stylix e `home.nix`, a home standalone para Nix fora do NixOS (`nh home switch`), que pode ser apagada se não for usada. Uma categoria nova de app com escolha do principal começa por [`template/default-app-schema.nix`](template/default-app-schema.nix). A pasta `template/` fica fora de `modules/` e não é importada.
