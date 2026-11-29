@@ -14,6 +14,7 @@
       git
       jujutsu
       lazygit
+      gh
 
       # Editors / IDEs
       nvim
