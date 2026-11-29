@@ -11,12 +11,9 @@
         enable = true;
         uninstallUnmanaged = true;
 
-        update = {
-          onActivation = true;
-          auto = {
-            enable = true;
-            onCalendar = "weekly";
-          };
+        update.auto = {
+          enable = true;
+          onCalendar = "weekly";
         };
       };
 
