@@ -17,20 +17,32 @@ in
       environment.systemPackages = [
         pkgs.nix-output-monitor
 
-        # Limpeza sob demanda: gerações e lixo do Nix pela política acima,
-        # deduplicação do store, runtimes Flatpak sem uso e imagens órfãs
-        # do Podman.
+        # Limpeza sob demanda; argumentos extras vão para o nh clean
+        # (cleanup --dry, cleanup --keep 1). Volumes do Podman ficam.
         (pkgs.writeShellApplication {
           name = "cleanup";
           runtimeInputs = [ config.programs.nh.package ];
           text = ''
-            nh clean all ${cleanArgs} --optimise
+            for arg in "$@"; do
+              case "$arg" in -n | --dry) exec nh clean all ${cleanArgs} "$@" ;; esac
+            done
+            # Pede a senha uma vez e renova o sudo até o fim, sem timeout.
+            sudo -v
+            while sleep 60; do sudo -n -v || exit; done &
+            trap 'kill "$!" 2>/dev/null || true' EXIT
+            nh clean all ${cleanArgs} --optimise "$@"
+            # Reescreve o bootloader com o default atual, tirando as entradas
+            # das gerações apagadas.
+            sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
             if command -v flatpak >/dev/null; then
               flatpak uninstall --unused --noninteractive
             fi
             if command -v podman >/dev/null; then
-              podman image prune -f
+              podman system prune -f
             fi
+            cache="''${XDG_CACHE_HOME:-$HOME/.cache}"
+            find "$cache" -xdev -type f -atime +30 -delete # 30 dias
+            find "$cache" -xdev -mindepth 1 -type d -empty -delete
           '';
         })
       ];
