@@ -14,6 +14,10 @@ in
     };
 
     aspects.gpu = { host, ... }: {
+      nixos = {
+        hardware.graphics.enable = true;
+      };
+
       includes =
         map (vendor: vendors.${vendor}) host.gpus
         ++ lib.optional (lib.elem "nvidia" host.gpus && lib.length host.gpus > 1) den.aspects.nvidia-prime;
