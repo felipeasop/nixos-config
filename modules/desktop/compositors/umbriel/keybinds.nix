@@ -19,7 +19,7 @@
         "Mod+B" = "spawn default-browser";
         "Mod+Shift+B" = "spawn default-browser --private";
         "Mod+Alt+L" = "spawn noctalia msg session lock";
-        "Mod+Shift+Q" = "spawn noctalia msg session menu";
+        "Mod+Shift+Q" = "spawn noctalia msg panel-toggle session";
         "Mod+E" = "spawn default-file-manager --terminal";
         "Mod+Shift+E" = "spawn default-file-manager";
         "Mod+A" = "spawn spotify";

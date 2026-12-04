@@ -36,7 +36,7 @@
           };
           "Mod+Shift+Q" = {
             hotkey-overlay.title = "Session Menu";
-            action.spawn-sh = "noctalia msg session menu";
+            action.spawn-sh = "noctalia msg panel-toggle session";
           };
           "Mod+E" = {
             hotkey-overlay.title = "File Manager (Terminal)";
@@ -100,19 +100,19 @@
           };
           "XF86AudioNext" = {
             allow-when-locked = true;
-            action.spawn-sh = "noctalia msg media-next";
+            action.spawn-sh = "noctalia msg media next";
           };
           "XF86AudioPrev" = {
             allow-when-locked = true;
-            action.spawn-sh = "noctalia msg media-previous";
+            action.spawn-sh = "noctalia msg media previous";
           };
           "XF86AudioPlay" = {
             allow-when-locked = true;
-            action.spawn-sh = "noctalia msg media-play-pause";
+            action.spawn-sh = "noctalia msg media toggle";
           };
           "XF86AudioPause" = {
             allow-when-locked = true;
-            action.spawn-sh = "noctalia msg media-play-pause";
+            action.spawn-sh = "noctalia msg media toggle";
           };
 
           "XF86MonBrightnessUp" = {
