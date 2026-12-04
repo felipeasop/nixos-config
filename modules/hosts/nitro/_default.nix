@@ -47,6 +47,10 @@ in
           intelBusId = "PCI:0@0:2:0";
           nvidiaBusId = "PCI:1@0:0:0";
         };
+
+        # Raptor Lake detecta split lock; a mitigação desacelera jogos via Proton.
+        # Conferir `dmesg | grep split_lock`.
+        boot.kernel.sysctl."kernel.split_lock_mitigate" = 0;
       };
     };
   };

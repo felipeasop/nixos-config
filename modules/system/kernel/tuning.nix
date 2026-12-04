@@ -1,4 +1,4 @@
-# Valores vm.*, watchdogs, ntsync, THP e limites de writeback do CachyOS-Settings
+# Valores vm.*, watchdogs, ntsync, THP, agendadores de I/O e limites de writeback do CachyOS-Settings
 # (pensados para swap em zram); BBR com fq como no script bbr do LinuxToys,
 # sem os buffers de 128 MB.
 {
@@ -26,6 +26,10 @@
 
           "net.core.default_qdisc" = "fq";
           "net.ipv4.tcp_congestion_control" = "bbr";
+
+          # mtuprobe do LinuxToys: contorna roteadores que descartam pacotes grandes sem avisar.
+          "net.ipv4.tcp_mtu_probing" = 1;
+          "net.ipv4.tcp_base_mss" = 1024;
         };
       };
 
@@ -34,8 +38,11 @@
         "w! /sys/kernel/mm/transparent_hugepage/khugepaged/max_ptes_none - - - - 409"
       ];
 
-      # Pendrive, cartão e HD não acumulam GBs sujos que travam o sync ao desmontar.
+      # Agendadores de I/O do CachyOS: bfq só no disco rotacional; NVMe fica no padrão (none).
+      # Depois, pendrive, cartão e HD não acumulam GBs sujos que travam o sync ao desmontar.
       services.udev.extraRules = ''
+        ACTION=="add|change", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+        ACTION=="add|change", KERNEL=="sd[a-z]*|mmcblk[0-9]*", ATTR{queue/rotational}=="0", ATTR{queue/scheduler}="mq-deadline"
         ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ATTR{removable}=="1", ATTR{bdi/strict_limit}="1", ATTR{bdi/max_bytes}="268435456"
         ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd[a-z]*", ATTR{queue/rotational}=="1", ATTR{bdi/strict_limit}="1", ATTR{bdi/max_bytes}="268435456"
         ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="mmcblk[0-9]*", ATTR{bdi/strict_limit}="1", ATTR{bdi/max_bytes}="268435456"
