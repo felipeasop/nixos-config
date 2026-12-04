@@ -55,7 +55,6 @@
 
         keybinds = {
           # teclas usadas DENTRO das UIs do noctalia (launcher, etc),
-          # não confundir com os binds do niri (compositors/niri/binds.nix)
           cancel = [ "Escape" ];
           down = [ "Down" ];
           left = [ "Left" ];

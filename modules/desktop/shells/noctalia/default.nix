@@ -29,9 +29,6 @@
           enable = true;
           systemd.enable = true;
         };
-
-        # Prefixo `|` = condições alternativas; só inicia quando Noctalia é a shell ativa.
-        systemd.user.services.noctalia.Unit.ConditionEnvironment = [ "|XDG_CURRENT_DESKTOP=niri" ];
       };
     };
   };

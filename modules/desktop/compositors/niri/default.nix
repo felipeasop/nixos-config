@@ -47,5 +47,10 @@
 
       environment.systemPackages = [ pkgs.xwayland-satellite ];
     };
+
+    homeManager = {
+      # Prefixo `|` = condições alternativas; o Noctalia só inicia nos compositores que o usam.
+      systemd.user.services.noctalia.Unit.ConditionEnvironment = [ "|XDG_CURRENT_DESKTOP=niri" ];
+    };
   };
 }
