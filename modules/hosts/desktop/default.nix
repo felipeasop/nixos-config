@@ -9,7 +9,7 @@ in
     hosts.${system}.${hostName} = {
       stateVersion = "26.05";
       bootloader = "grub";
-      kernel = "cachy";
+      kernel = "latest";
       browser = "zen-browser";
       terminal = "kitty";
       editor = {
