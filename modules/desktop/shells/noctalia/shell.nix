@@ -68,9 +68,9 @@
 
         screenshot = {
           copy_to_clipboard = true;
-          save_to_file = true;
+          save_to_file = false; # Ctrl+S salva na confirmação da região
           freeze_screen = true;
-          confirm_region = false;
+          confirm_region = true;
           # directory = "/home/flp/Pictures/screenshots";
           # pipe_to_command = true;
           # pipe_command = "satty -f -";
