@@ -25,7 +25,7 @@
         "Mod+A" = "spawn spotify";
         "Mod+Shift+S" = "spawn steam";
         "Mod+Z" = "spawn zeditor";
-        "Mod+X" = "spawn xdg-terminal-exec btop";
+        "Mod+X" = "spawn system-monitor";
         "XF86Calculator" = "spawn qalculate-qt";
 
         "Mod+S" = "spawn noctalia msg panel-toggle control-center";

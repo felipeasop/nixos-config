@@ -5,6 +5,7 @@
       direnv
       fastfetch
       cli
+      system-monitor
 
       # Terminal emulator
       kitty

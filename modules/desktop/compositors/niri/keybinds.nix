@@ -63,10 +63,7 @@
           };
           "Mod+X" = {
             hotkey-overlay.title = "Open System Monitor";
-            action.spawn = [
-              "xdg-terminal-exec"
-              "btop"
-            ];
+            action.spawn = [ "system-monitor" ];
           };
           "XF86Calculator" = {
             hotkey-overlay.title = "Open Calculator";
