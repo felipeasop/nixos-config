@@ -49,9 +49,15 @@ in
           nvidiaBusId = "PCI:1@0:0:0";
         };
 
-        # Raptor Lake detecta split lock; a mitigação desacelera jogos via Proton.
-        # Conferir `dmesg | grep split_lock`.
-        boot.kernel.sysctl."kernel.split_lock_mitigate" = 0;
+        boot = {
+          # Perfis térmicos e ventoinhas do ANV15-52 pelo acer_wmi (interface Predator V4).
+          # Conferir `cat /sys/firmware/acpi/platform_profile_choices`; na BIOS 1.53 o mainline dá EIO.
+          extraModprobeConfig = "options acer_wmi predator_v4=1";
+
+          # Raptor Lake detecta split lock; a mitigação desacelera jogos via Proton.
+          # Conferir `dmesg | grep split_lock`.
+          kernel.sysctl."kernel.split_lock_mitigate" = 0;
+        };
 
         # Sem power-profiles-daemon, o --autopower do scx_lavd segue o EPP do auto-cpufreq.
         services.scx-loader.config.scheds.scx_lavd.auto_mode = [
