@@ -24,11 +24,6 @@
         imports = [ inputs.chaotic.nixosModules.default ];
         chaotic.nyx.cache.enable = false;
         boot.kernelPackages = pkgs.linuxPackages_cachyos;
-
-        services.scx-loader = {
-          enable = true;
-          config.default_sched = "scx_lavd";
-        };
       };
     };
   };

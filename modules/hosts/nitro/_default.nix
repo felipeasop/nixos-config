@@ -32,6 +32,7 @@ in
     aspects.${hostName} = {
       includes = with den.aspects; [
         laptop
+        scx
         zen-browser
 
         kde
@@ -51,6 +52,13 @@ in
         # Raptor Lake detecta split lock; a mitigação desacelera jogos via Proton.
         # Conferir `dmesg | grep split_lock`.
         boot.kernel.sysctl."kernel.split_lock_mitigate" = 0;
+
+        # Sem power-profiles-daemon, o --autopower do scx_lavd segue o EPP do auto-cpufreq.
+        services.scx-loader.config.scheds.scx_lavd.auto_mode = [
+          "--autopower"
+          "--pinned-slice-us"
+          "500"
+        ];
       };
     };
   };

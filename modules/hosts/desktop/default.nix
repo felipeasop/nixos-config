@@ -27,6 +27,8 @@ in
 
     aspects.${hostName} = {
       includes = with den.aspects; [
+        scx
+
         solaar-m650l
 
         firefox
