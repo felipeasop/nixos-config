@@ -3,6 +3,7 @@ let
   common = {
     stylix = {
       autoEnable = false;
+      enableReleaseChecks = false;
       # Overlays e o tema do GNOME Shell recompilam pacotes localmente.
       overlays.enable = false;
 
