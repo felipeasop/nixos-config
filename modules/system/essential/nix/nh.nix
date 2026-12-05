@@ -16,6 +16,8 @@ in
 
       environment.systemPackages = [
         pkgs.nix-output-monitor
+        # O nh usa o dix para mostrar o diff entre gerações; num deploy remoto, ele precisa estar no destino.
+        pkgs.dix
 
         # Limpeza sob demanda; argumentos extras vão para o nh clean
         # (cleanup --dry, cleanup --keep 1). Volumes do Podman ficam.
