@@ -41,8 +41,9 @@ in
               podman system prune -f
             fi
             cache="''${XDG_CACHE_HOME:-$HOME/.cache}"
-            find "$cache" -xdev -type f -atime +30 -delete # 30 dias
-            find "$cache" -xdev -mindepth 1 -type d -empty -delete
+            # O cache do Nix fica de fora: o HEAD dos repositórios git dele tem atime antigo e some.
+            find "$cache" -xdev -type f -atime +30 ! -path "$cache/nix/*" -delete # 30 dias
+            find "$cache" -xdev -mindepth 1 -type d -empty ! -path "$cache/nix" ! -path "$cache/nix/*" -delete
           '';
         })
       ];
