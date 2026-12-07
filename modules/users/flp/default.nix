@@ -42,7 +42,6 @@ in
         onlyoffice
         thunderbird
         unrar
-        qalculate
         multimedia
       ];
 

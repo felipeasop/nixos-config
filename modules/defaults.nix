@@ -45,6 +45,8 @@
           user-state-version
           wallpaper
           launch-binds
+
+          qalculate
         ];
       };
     };
