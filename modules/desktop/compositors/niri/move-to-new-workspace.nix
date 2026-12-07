@@ -11,14 +11,7 @@
             util-linux
           ];
           text = ''
-            direction="''${1:-}"
-            case "$direction" in
-              up | down) ;;
-              *)
-                printf 'Uso: %s {up|down}\n' "$0" >&2
-                exit 2
-                ;;
-            esac
+            direction=$1
 
             exec 9>"$XDG_RUNTIME_DIR/niri-move-window-to-new-workspace.lock"
             flock 9
