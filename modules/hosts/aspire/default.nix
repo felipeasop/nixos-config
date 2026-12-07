@@ -25,6 +25,7 @@ in
         steam
 
         # DEs / WMs
+        ly
         xfce
         niri-stack
 

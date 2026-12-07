@@ -31,7 +31,6 @@ in
           terminal = "yazi";
           graphical = "dolphin";
         })
-        ly
 
         dev
 
