@@ -48,24 +48,17 @@
                 pkgs.writeShellApplication {
                   name = "commit-msg-style";
                   text = ''
-                    fail() {
-                      printf 'commit-msg: %s\n' "$1" >&2
-                      printf 'Modelo: "escopo: resumo no imperativo", linha vazia, corpo.\n' >&2
-                      exit 1
-                    }
-
                     msg=$(grep -v '^#' "$1" || true)
                     subject=$(head -n 1 <<<"$msg")
 
-                    case "$subject" in
-                      "Merge "* | "Revert "* | "fixup! "* | "squash! "*) exit 0 ;;
-                    esac
+                    case $subject in "Merge "* | "Revert "* | "fixup! "* | "squash! "*) exit 0 ;; esac
 
                     scope='[a-z0-9][a-z0-9._/+-]*'
-                    [[ $subject =~ ^$scope(,\ $scope)*:\ [^[:space:]] ]] || fail "assunto fora do formato"
-                    (( ''${#subject} <= 72 )) || fail "assunto com mais de 72 caracteres"
-                    [[ -z $(sed -n 2p <<<"$msg") ]] || fail "a segunda linha deve ficar vazia"
-                    [[ -n $(tail -n +3 <<<"$msg" | tr -d '[:space:]') ]] || fail "corpo obrigatório"
+                    [[ $subject =~ ^$scope(,\ $scope)*:\ [^[:space:]] && ''${#subject} -le 72 ]] &&
+                      [[ -z $(sed -n 2p <<<"$msg") && -n $(tail -n +3 <<<"$msg" | tr -d '[:space:]') ]] || {
+                      echo 'commit-msg: "escopo: resumo no imperativo" (até 72 caracteres), linha vazia, corpo' >&2
+                      exit 1
+                    }
                   '';
                 }
               );
