@@ -17,6 +17,8 @@ in
     ];
 
     homeManager = {
+      wallpaper.directory = "<pasta de papéis de parede, ex.: ./wallpapers>";
+
       programs.git = {
         enable = true;
         settings.user = identity;

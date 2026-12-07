@@ -13,8 +13,7 @@
       {
         options.wallpaper = {
           directory = lib.mkOption {
-            type = lib.types.nullOr lib.types.path;
-            default = null;
+            type = lib.types.path;
             description = "Pasta de onde sai o papel de parede sorteado a cada boot.";
           };
           current = lib.mkOption {
@@ -25,7 +24,7 @@
           };
         };
 
-        config = lib.mkIf (cfg.directory != null) {
+        config = {
           systemd.user.services.wallpaper-pick = {
             Unit = {
               Description = "Sorteia o papel de parede deste boot";

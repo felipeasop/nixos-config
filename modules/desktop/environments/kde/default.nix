@@ -26,10 +26,8 @@
       programs.plasma = {
         enable = true;
         # O mesmo sorteio do boot que os outros ambientes usam (features/graphical/wallpaper.nix).
-        workspace.wallpaper = lib.mkIf (config.wallpaper.directory != null) config.wallpaper.current;
-        kscreenlocker.appearance.wallpaper = lib.mkIf (
-          config.wallpaper.directory != null
-        ) config.wallpaper.current;
+        workspace.wallpaper = config.wallpaper.current;
+        kscreenlocker.appearance.wallpaper = config.wallpaper.current;
         session.sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
         configFile = {
           krunnerrc.Plugins.krunner_appstreamEnabled = false;
