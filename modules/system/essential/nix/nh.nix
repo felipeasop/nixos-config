@@ -1,6 +1,6 @@
 let
   # Mesma política na limpeza semanal e no comando cleanup.
-  cleanArgs = "--keep-since 7d --keep 3 --keep-one";
+  cleanArgs = "--keep-since 7d --keep 3 --keep-one --optimise";
 in
 {
   den.aspects.essential = {
@@ -12,6 +12,14 @@ in
           extraArgs = cleanArgs;
           dates = "weekly";
         };
+      };
+
+      systemd = {
+        services.nh-clean.serviceConfig = {
+          CPUSchedulingPolicy = "idle";
+          IOSchedulingClass = "idle";
+        };
+        timers.nh-clean.timerConfig.RandomizedDelaySec = "30min";
       };
 
       environment.systemPackages = [
@@ -32,7 +40,7 @@ in
             sudo -v
             while sleep 60; do sudo -n -v || exit; done &
             trap 'kill "$!" 2>/dev/null || true' EXIT
-            nh clean all ${cleanArgs} --optimise "$@"
+            nh clean all ${cleanArgs} "$@"
             # Reescreve o bootloader com o default atual, tirando as entradas
             # das gerações apagadas.
             sudo /nix/var/nix/profiles/system/bin/switch-to-configuration boot
