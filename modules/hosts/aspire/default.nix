@@ -29,7 +29,10 @@ in
       includes = with den.aspects; [
         laptop
         printing
+
         firefox
+
+        steam
 
         # DEs / WMs
         xfce
@@ -39,6 +42,8 @@ in
       ];
 
       nixos = {
+        fonts.fontconfig.subpixel.rgba = "rgb";
+
         swapDevices = [
           {
             device = "/swapfile";
