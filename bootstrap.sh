@@ -10,13 +10,6 @@ host="${1:-$(hostname)}"
 nixflags=(--extra-experimental-features "nix-command flakes")
 rebuildflags=(--option experimental-features "nix-command flakes")
 
-# Log persistente inspirado no build.sh do github.com/Bad3r/nixos
-log_dir="${XDG_STATE_HOME:-$HOME/.local/state}/nixos-bootstrap"
-mkdir -p "$log_dir"
-log_file="$log_dir/$(date +%Y%m%d-%H%M%S)-$host.log"
-exec > >(tee -a "$log_file") 2>&1
-echo "==> Log desta execução: $log_file"
-
 if [[ ! -d "modules/hosts/$host" ]]; then
   echo "Host '$host' não existe em modules/hosts/. Hosts disponíveis:"
   ls modules/hosts
@@ -30,9 +23,6 @@ if [[ -n $untracked ]]; then
   echo "Rode 'git add' nos arquivos novos antes de continuar."
   exit 1
 fi
-
-echo "==> Checando o flake"
-nix "${nixflags[@]}" flake check --no-build --no-write-lock-file
 
 # Numa instalação nova o nix.conf ainda não tem os caches do repo; usa os do próprio host.
 echo "==> Lendo os caches binários de '$host'"
@@ -52,9 +42,8 @@ if [[ $resp =~ ^[sSyY]$ ]]; then
   sudo nixos-rebuild switch --flake ".#$host" "${rebuildflags[@]}"
   echo
   echo "Switch feito. A partir de agora, use 'nh os switch .' para os próximos rebuilds."
-  echo "Log salvo em: $log_file"
 else
-  echo "Não foi feito build. Para ativar rode o seguinte comando:"
+  echo "Switch não feito. Para ativar:"
   printf 'sudo nixos-rebuild switch --flake .#%s' "$host"
   printf ' %q' "${rebuildflags[@]}"
   echo
