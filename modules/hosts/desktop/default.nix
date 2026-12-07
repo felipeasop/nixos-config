@@ -23,6 +23,7 @@ in
 
         (den.batteries.default-browser "zen-browser")
         firefox
+        ladybird
 
         kde
         niri-stack
