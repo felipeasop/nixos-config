@@ -3,8 +3,7 @@
 let
   esc = builtins.fromJSON ''"\u001b"'';
   fg = name: "{#${name}}";
-  # O fastfetch não expande variáveis dentro de {#...}; o wrapper exporta o código ANSI.
-  envFg = var: "${esc}[{$" + var + "}m";
+  vendorFg = "${esc}[@VENDOR@m";
   gpuFormat = "{name} · {type}";
   frame = fg "cyan";
   text = fg "default";
@@ -48,23 +47,23 @@ in
         probe = pkgs.writeText "fastfetch-probe.json" (
           builtins.toJSON {
             logo.type = "none";
-            display.separator = " ";
+            display.separator = "\t";
             modules = [
               {
                 type = "cpu";
                 key = "cpu";
-                format = "{name}";
+                format = "{vendor}";
               }
               {
                 type = "gpu";
                 key = "gpu";
-                format = gpuFormat;
+                format = "{vendor}\t${gpuFormat}";
               }
             ];
           }
         );
-        # O fastfetch não colore linha a linha: o wrapper lê os nomes de CPU e GPUs,
-        # escolhe a cor pelo fabricante no nome e troca a entrada de GPU por uma linha por placa.
+        # O fastfetch não colore linha a linha: o wrapper pinta CPU e GPUs pelo fabricante
+        # e troca a entrada de GPU por uma linha por placa.
         wrapper = pkgs.writeShellApplication {
           name = "fastfetch";
           runtimeInputs = [ pkgs.jq ];
@@ -84,37 +83,32 @@ in
               esac
             }
 
-            FF_CPU_COLOR=37
+            cpu=37
             gpus=()
-            while read -r module name; do
+            while IFS=$'\t' read -r module vendor name; do
               case "$module" in
-                cpu) FF_CPU_COLOR=$(color "$name") ;;
-                gpu) gpus+=("$(color "$name")" "$name") ;;
+                cpu) cpu=$(color "$vendor") ;;
+                gpu) gpus+=("$(color "$vendor")" "$name") ;;
               esac
             done < <(${fastfetch} --pipe true -c ${probe})
-            export FF_CPU_COLOR
 
-            runtime="''${XDG_RUNTIME_DIR:-/tmp}/fastfetch.json"
-            jq --args '
-              $ARGS.positional as $p
-              | [range(0; $p | length; 2) as $i | { color: $p[$i], name: $p[$i + 1] }] as $gpus
+            config="''${XDG_RUNTIME_DIR:-/tmp}/fastfetch.json"
+            jq --arg cpu "$cpu" --args '
+              [range(0; $ARGS.positional | length; 2) as $i | $ARGS.positional[$i:$i + 2]] as $gpus
               | .modules |= map(
-                  if type == "object" and .type == "gpu" then
-                    . as $entry
-                    | $gpus[] as $gpu
-                    | {
-                        type: "custom",
-                        key: ($entry.key | split("{$FF_GPU_COLOR}") | join($gpu.color)),
-                        format: $gpu.name
-                      }
+                  if (.type? // null) == "cpu" then
+                    .key |= sub("@VENDOR@"; $cpu)
+                  elif (.type? // null) == "gpu" then
+                    .key as $key
+                    | $gpus[] as [$color, $name]
+                    | { type: "custom", key: ($key | sub("@VENDOR@"; $color)), format: $name }
                   else
                     .
                   end
                 )
-            ' "''${gpus[@]}" < ${settings} > "$runtime.$$"
-            mv "$runtime.$$" "$runtime"
+            ' "''${gpus[@]}" < ${settings} > "$config"
 
-            exec ${fastfetch} -c "$runtime" "$@"
+            exec ${fastfetch} -c "$config" "$@"
           '';
         };
       in
@@ -195,14 +189,14 @@ in
               {
                 type = "cpu";
                 icon = "";
-                color = envFg "FF_CPU_COLOR";
+                color = vendorFg;
                 label = "CPU";
                 format = "{name} · {cores-physical}C/{cores-logical}T · até {freq-max}";
               }
               {
                 type = "gpu";
                 icon = "󰢮";
-                color = envFg "FF_GPU_COLOR";
+                color = vendorFg;
                 label = "GPU";
                 format = gpuFormat;
               }
