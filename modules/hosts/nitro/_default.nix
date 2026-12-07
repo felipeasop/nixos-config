@@ -42,7 +42,7 @@ in
         { nixos = import ./_hardware.nix; }
       ];
 
-      nixos = {
+      nixos = { config, ... }: {
         # A confirmar na máquina: `lspci -D | grep -iE 'vga|3d'` (0000:00:02.0 vira "PCI:0@0:2:0").
         hardware.nvidia.prime = {
           intelBusId = "PCI:0@0:2:0";
@@ -50,9 +50,17 @@ in
         };
 
         boot = {
+          # Health mode da Acer: segura a carga em 80%.
+          # Conferir `cat /sys/bus/wmi/drivers/acer-wmi-battery/health_mode` (1 = ligado).
+          extraModulePackages = [ config.boot.kernelPackages.acer-wmi-battery ];
+          kernelModules = [ "acer_wmi_battery" ];
+
           # Perfis térmicos e ventoinhas do ANV15-52 pelo acer_wmi (interface Predator V4).
           # Conferir `cat /sys/firmware/acpi/platform_profile_choices`; na BIOS 1.53 o mainline dá EIO.
-          extraModprobeConfig = "options acer_wmi predator_v4=1";
+          extraModprobeConfig = ''
+            options acer_wmi predator_v4=1
+            options acer_wmi_battery enable_health_mode=1
+          '';
 
           # Raptor Lake detecta split lock; a mitigação desacelera jogos via Proton.
           # Conferir `dmesg | grep split_lock`.
