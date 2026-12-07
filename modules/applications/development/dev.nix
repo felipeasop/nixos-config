@@ -8,7 +8,6 @@
       system-monitor
 
       # Terminal emulator
-      kitty
       foot
 
       # Version control
@@ -16,10 +15,6 @@
       jujutsu
       lazygit
       gh
-
-      # Editors / IDEs
-      nvim
-      zed-editor
     ];
   };
 }

@@ -10,16 +10,6 @@ in
       stateVersion = "26.05";
       bootloader = "grub";
       kernel = "latest";
-      browser = "zen-browser";
-      terminal = "kitty";
-      editor = {
-        terminal = "nvim";
-        graphical = "zed-editor";
-      };
-      file-manager = {
-        terminal = "yazi";
-        graphical = "dolphin";
-      };
       gpus = [ "amd" ];
       ssh.deployKey = ./deploy.pub;
       users.${userName} = { };
@@ -31,8 +21,8 @@ in
 
         solaar-m650l
 
+        (den.batteries.default-browser "zen-browser")
         firefox
-        zen-browser
 
         kde
         niri-stack

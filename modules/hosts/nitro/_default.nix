@@ -10,16 +10,6 @@ in
       stateVersion = "26.05";
       bootloader = "systemd-boot";
       kernel = "cachy";
-      browser = "zen-browser";
-      terminal = "kitty";
-      editor = {
-        terminal = "nvim";
-        graphical = "zed-editor";
-      };
-      file-manager = {
-        terminal = "yazi";
-        graphical = "dolphin";
-      };
       gpus = [
         "intel"
         "nvidia"
@@ -33,7 +23,7 @@ in
       includes = with den.aspects; [
         laptop
         scx
-        zen-browser
+        (den.batteries.default-browser "zen-browser")
 
         kde
         niri-stack

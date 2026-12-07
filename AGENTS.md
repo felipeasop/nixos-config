@@ -91,8 +91,8 @@
 ## Directories and names
 
 - `modules/`: `flake/` core inputs and outputs; `defaults.nix` baselines (entity options live with the aspect that reads them); `tooling/` formatter, checks, dev shell, hooks; `applications/` software a person selects (`peripherals/` for software tied to a device); `features/` capabilities independent of an app (`graphical`, `stylix`); `system/` base of every NixOS machine, even headless; `desktop/` environments, compositors, shells and session stacks; `hosts/` boot, hardware and desktop choices; `users/` per-user apps and preferences.
-- `template/` (never imported): starting points for a host, a user, a standalone home or a default-app schema; placeholders only.
-- Name each file after its aspect; a split aspect's directory may be dropped from the name (`system/kernel/cachy.nix` defines `cachy-kernel`). A host option that picks among a directory's aspects lives there as `<option>-schema.nix`.
+- `template/` (never imported): starting points for a host, a user, a standalone home or a default-app battery; placeholders only.
+- Name each file after its aspect; a split aspect's directory may be dropped from the name (`system/kernel/cachy.nix` defines `cachy-kernel`). A host option that picks among a directory's aspects lives there as `<option>-schema.nix`. A default app is chosen by a battery in its category's directory, `default-<category>.nix` (`den.batteries.default-<category>`), that includes the app and makes it the default; the entity that includes the battery owns the choice (browser in hosts, the rest in the user).
 - Directories are plural for interchangeable items (`browsers/`) and singular for a domain (`development/`).
 - A main directory may have a short `README.md`; keep it in sync. In docs, write `name/` and `name.nix` in backticks, relative to the README's directory inside one, to the repository root elsewhere.
 

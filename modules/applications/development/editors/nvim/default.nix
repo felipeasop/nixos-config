@@ -1,8 +1,5 @@
 {
-  default-apps.editor.terminal.nvim = {
-    command = "nvim";
-    program = "neovim";
-  };
+  default-apps.editor.terminal.nvim.command = "nvim";
 
   den.aspects.nvim = {
     homeManager = {

@@ -12,8 +12,17 @@ in
     includes = with den.aspects; [
       den.batteries.primary-user # admin (wheel); tire se o usuário não for
       (den.batteries.user-shell "<shell>")
+      (den.batteries.default-terminal "<terminal>")
+      (den.batteries.default-editor {
+        terminal = "<editor de terminal>";
+        graphical = "<editor gráfico>";
+      })
+      (den.batteries.default-file-manager {
+        terminal = "<gerenciador de arquivos de terminal>";
+        graphical = "<gerenciador de arquivos gráfico>";
+      })
 
-      # <aspectos do usuário: apps escolhidos no host (terminal, editor, ...) e os demais>
+      # <outros aspectos do usuário>
     ];
 
     homeManager = {

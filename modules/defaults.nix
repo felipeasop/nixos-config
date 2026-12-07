@@ -29,10 +29,6 @@
         state-version
         audio
         graphical
-        default-browser
-        default-terminal
-        default-editor
-        default-file-manager
         bootloader
         kernel
         kernel-tuning

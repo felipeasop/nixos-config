@@ -175,11 +175,12 @@ Organiza a config em **aspects**. Um aspect junta tudo de uma funcionalidade (Ni
 O Den também tem outros recursos, todos usados neste repositório:
 
 - **Entidades** - Hosts (`den.hosts.<arch>.<host>`), os usuários de cada host (`users.<nome>`) e homes standalone para Nix fora do NixOS (`den.homes`). O mesmo aspect de usuário serve nos dois casos
-- **Schemas** - Opções próprias de cada host (`*-schema.nix`). Para bootloader, kernel e GPUs, um aspect lê a escolha e inclui o aspect certo. Para apps (navegador, terminal, editor e gerenciador de arquivos), a escolha só define o principal entre os que o host ou o usuário inclui, e dá erro se o escolhido não estiver incluído. O schema não cita nenhum app: cada um se cadastra no próprio arquivo em `default-apps.<categoria>`, e apagar o arquivo o tira da lista
+- **Schemas** - Opções próprias de cada host (`*-schema.nix`) para bootloader, kernel e GPUs: um aspect lê a escolha e inclui o aspect certo
+- **Apps padrão** - Navegador, terminal, editor e gerenciador de arquivos são batteries deste repositório (`default-<categoria>.nix`): `(den.batteries.default-terminal "kitty")` inclui o app e o torna o principal. Quem inclui é dono da escolha: o navegador fica no host (muda com o hardware), o resto no usuário. A battery não cita nenhum app: cada um se cadastra no próprio arquivo em `default-apps.<categoria>`
 - **Aspects com parâmetros** - Um aspect pode ser uma função de `{ host }`, `{ user }` ou `{ host, user }` e montar a config a partir desses dados
 - **Padrões** - O que todo mundo recebe fica em [`modules/defaults.nix`](modules/defaults.nix): `den.default.includes` para hosts, usuários e homes, e `den.schema.{host,user,home}.includes` para cada tipo
 - **Rotas entre host e usuário** - O `nixos` de um aspect do usuário chega sozinho a todo host onde ele está. Já o `homeManager` de um aspect do host precisa de `provides.to-users`, ou do `den.batteries.host-aspects`, ligado na base, que leva o `homeManager` de tudo que o host inclui
-- **Batteries** - Aspects prontos do Den: `hostname` (nome da máquina), `primary-user` (grupos de admin), `user-shell` (shell padrão), `define-user` (cria o usuário no sistema e na home) e `host-aspects`
+- **Batteries** - Aspects prontos do Den: `hostname` (nome da máquina), `primary-user` (grupos de admin), `user-shell` (shell padrão), `define-user` (cria o usuário no sistema e na home) e `host-aspects`. As de apps padrão seguem o mesmo formato do `user-shell`
 
 Um schema com um aspect que o lê, e o host escolhendo:
 
@@ -234,7 +235,7 @@ Um aspect que manda config do host para os usuários:
 ## Novo host
 
 1. Na máquina, gere o `_hardware.nix` com `nixos-generate-config --show-hardware-config` ou copie o existente em `/etc/nixos/hardware-configuration.nix` para `modules/hosts/<novo-host>/`
-2. Copie [`template/host/default.nix`](template/host/default.nix) para a mesma pasta e ajuste `hostName`, `stateVersion` (a versão do NixOS instalada, nunca mudada depois), `kernel`, `browser`, `terminal`, `editor`, `file-manager`, `gpus` e os aspects (os apps escolhidos também entram nos `includes`, do host ou do usuário)
+2. Copie [`template/host/default.nix`](template/host/default.nix) para a mesma pasta e ajuste `hostName`, `stateVersion` (a versão do NixOS instalada, nunca mudada depois), `kernel`, `gpus`, o navegador padrão e os aspects
 3. Rode `git add` e `./bootstrap.sh <novo-host>`
 
-Um usuário novo começa por [`template/user/`](template/user/): aspecto, tema do Stylix e `home.nix`, a home standalone para Nix fora do NixOS (`nh home switch`), que pode ser apagada se não for usada. Uma categoria nova de app com escolha do principal começa por [`template/default-app-schema.nix`](template/default-app-schema.nix). A pasta `template/` fica fora de `modules/` e não é importada.
+Um usuário novo começa por [`template/user/`](template/user/): aspecto, tema do Stylix e `home.nix`, a home standalone para Nix fora do NixOS (`nh home switch`), que pode ser apagada se não for usada. Uma categoria nova de app padrão começa por [`template/default-app.nix`](template/default-app.nix). A pasta `template/` fica fora de `modules/` e não é importada.

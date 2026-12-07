@@ -22,6 +22,15 @@ in
       includes = with den.aspects; [
         den.batteries.primary-user
         (den.batteries.user-shell "fish")
+        (den.batteries.default-terminal "kitty")
+        (den.batteries.default-editor {
+          terminal = "nvim";
+          graphical = "zed-editor";
+        })
+        (den.batteries.default-file-manager {
+          terminal = "yazi";
+          graphical = "dolphin";
+        })
         ly
 
         dev
@@ -30,8 +39,6 @@ in
         bash
         starship
         claude-code
-
-        yazi
 
         onlyoffice
         thunderbird
