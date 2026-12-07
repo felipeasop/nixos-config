@@ -9,7 +9,7 @@ in
     hosts.${system}.${hostName} = {
       stateVersion = "26.05";
       bootloader = "grub";
-      kernel = "latest";
+      kernel = "cachy";
       gpus = [ "amd" ];
       ssh.deployKey = ./deploy.pub;
       users.${userName} = { };
