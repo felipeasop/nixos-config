@@ -2,7 +2,7 @@ let
   theme = { pkgs, ... }: {
     stylix = {
       enable = true;
-      base16Scheme = "${pkgs.base16-schemes}/share/themes/everforest.yaml";
+      base16Scheme = ../../../assets/themes/everforest.yaml;
       polarity = "dark";
 
       cursor = {

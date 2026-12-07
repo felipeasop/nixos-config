@@ -32,7 +32,8 @@
 - Format: `nix fmt -- <changed .nix files>`.
 - After changing inputs: `nix run .#write-flake`, then review the diff.
 - Update the lock: `nix flake update [<input>]`, review the diff, keep it separate from activation.
-- Dry-run: `nix build <target> --dry-run --no-link --no-write-lock-file`. It is also the evaluation check: `nix flake check --no-build` fails because Stylix reads its scheme through IFD.
+- Evaluation check: `nix flake check --no-build` (evaluates every host). Keep it free of IFD: the Stylix scheme is a file in `assets/themes/`, not a package path.
+- Dry-run: `nix build <target> --dry-run --no-link --no-write-lock-file`.
 - After tooling changes, before committing: `nix-direnv-reload` (`.envrc` uses `nix_direnv_manual_reload`, so the old hooks run otherwise).
 
 ## Validation and builds
