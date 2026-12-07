@@ -32,7 +32,7 @@ in
         firefox
 
         # DEs / WMs
-        # lxqt
+        xfce
         niri-stack
 
         { nixos = import ./_hardware.nix; }
