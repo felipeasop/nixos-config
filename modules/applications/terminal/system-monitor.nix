@@ -14,7 +14,6 @@
       in
       {
         home.packages = with pkgs; [
-          nvtop
           (writeShellApplication {
             name = "system-monitor";
             runtimeInputs = [
