@@ -11,7 +11,10 @@ in
       bootloader = "grub";
       kernel = "cachy";
       gpus = [ "amd" ];
-      ssh.deployKey = ./deploy.pub;
+      ssh = {
+        hostKey = ./ssh_host_ed25519_key.pub;
+        deployKey = ./deploy.pub;
+      };
       users.${userName} = { };
     };
 
