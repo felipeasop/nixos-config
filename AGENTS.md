@@ -102,6 +102,7 @@
 - Scope insecure-package exceptions to the smallest package set and consumer, with the reason beside it. Do not pin old releases to hide insecurity markers or override major versions without validating.
 - A project locked more than once follows the root input when compatible: a transitive input this config does not use must leave every host's `drvPath` unchanged, and `nixpkgs` never follows when the input's cache was built against its own pin. Otherwise register it in `flake-duplicates.allowed` with the reason.
 - An aspect's binary cache goes in its file, as `den.aspects.essential.nixos.nix.settings.{substituters,trusted-public-keys}`; `nix-settings.nix` lists only general caches. Never use flake `nixConfig` or `accept-flake-config`; `bootstrap.sh` passes the host's caches to the first build.
+- Exception: the chaotic cache stays in `cachy-kernel` (its module's `chaotic.nyx.cache.enable`), since only that kernel uses it; the first switch of a host to it goes through `bootstrap.sh`, because `nh` builds as a user that is not trusted and would compile the kernel.
 - Never declare `https://cache.nixos.org/` or its key; NixOS adds them. Source: nixpkgs `nixos/modules/config/nix.nix` (`substituters = mkAfter [ "https://cache.nixos.org/" ];`); verified 2026-11-19.
 
 ## Commits
