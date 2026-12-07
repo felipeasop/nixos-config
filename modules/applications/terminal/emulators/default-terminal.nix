@@ -33,6 +33,12 @@ in
           enable = true;
           settings.default = [ terminal.desktopId ];
         };
+
+        launchBinds.terminal = {
+          key = "Mod+Return";
+          title = "Open Terminal";
+          command = "xdg-terminal-exec";
+        };
       };
     };
 }

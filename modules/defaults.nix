@@ -15,6 +15,7 @@
       home.includes = with den.aspects; [
         home-state-version
         wallpaper
+        launch-binds
         stylix
         {
           homeManager = {
@@ -43,6 +44,7 @@
           den.batteries.host-aspects
           user-state-version
           wallpaper
+          launch-binds
         ];
       };
     };

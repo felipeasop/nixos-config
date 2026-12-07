@@ -46,6 +46,19 @@ in
           defaultApplications."inode/directory" = (lookup "graphical" graphical).desktopId;
         };
 
+        launchBinds = {
+          file-manager-terminal = {
+            key = "Mod+E";
+            title = "File Manager (Terminal)";
+            command = "default-file-manager --terminal";
+          };
+          file-manager = {
+            key = "Mod+Shift+E";
+            title = "File Manager";
+            command = "default-file-manager";
+          };
+        };
+
         home.packages = [
           (pkgs.writeShellScriptBin "default-file-manager" ''
             if [ "''${1-}" = --terminal ]; then

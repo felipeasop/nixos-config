@@ -6,5 +6,13 @@
         libqalculate
       ];
     };
+
+    homeManager = {
+      launchBinds.calculator = {
+        key = "XF86Calculator";
+        title = "Open Calculator";
+        command = "qalculate-qt";
+      };
+    };
   };
 }

@@ -5,6 +5,12 @@
     homeManager = { lib, pkgs, ... }: {
       stylix.targets.foot.enable = true;
 
+      launchBinds.foot = {
+        key = "Mod+Shift+Return";
+        title = "Open Terminal (foot)";
+        command = "foot";
+      };
+
       programs.foot = {
         enable = true;
         settings = {

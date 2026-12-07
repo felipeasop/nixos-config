@@ -13,6 +13,12 @@
         '';
       in
       {
+        launchBinds.system-monitor = {
+          key = "Mod+X";
+          title = "Open System Monitor";
+          command = "system-monitor";
+        };
+
         home.packages = with pkgs; [
           (writeShellApplication {
             name = "system-monitor";

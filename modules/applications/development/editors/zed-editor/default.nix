@@ -8,6 +8,12 @@
         fonts.enable = false;
       };
 
+      launchBinds.zed-editor = {
+        key = "Mod+Z";
+        title = "Open Zed Editor";
+        command = "zeditor";
+      };
+
       programs.zed-editor = {
         enable = true;
 

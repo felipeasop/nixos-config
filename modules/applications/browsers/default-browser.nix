@@ -48,6 +48,19 @@ in
             ] (_: browser.desktopId);
           };
 
+          launchBinds = {
+            browser = {
+              key = "Mod+B";
+              title = "Open Browser";
+              command = "default-browser";
+            };
+            browser-private = {
+              key = "Mod+Shift+B";
+              title = "Open Browser (Private)";
+              command = "default-browser --private";
+            };
+          };
+
           home.packages = [
             (pkgs.writeShellScriptBin "default-browser" ''
               if [ "''${1-}" = --private ]; then
