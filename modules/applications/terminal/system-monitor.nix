@@ -13,15 +13,15 @@
         '';
       in
       {
-        home.packages = [
-          pkgs.nvtop
-          (pkgs.writeShellApplication {
+        home.packages = with pkgs; [
+          nvtop
+          (writeShellApplication {
             name = "system-monitor";
             runtimeInputs = [
               config.programs.foot.package
-              pkgs.tmux
-              pkgs.btop
-              pkgs.nvtop
+              tmux
+              btop
+              nvtop
             ];
             text = ''
               exec foot --app-id system-monitor --maximized \

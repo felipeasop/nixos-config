@@ -22,14 +22,14 @@ in
         timers.nh-clean.timerConfig.RandomizedDelaySec = "30min";
       };
 
-      environment.systemPackages = [
-        pkgs.nix-output-monitor
+      environment.systemPackages = with pkgs; [
+        nix-output-monitor
         # O nh usa o dix para mostrar o diff entre gerações; num deploy remoto, ele precisa estar no destino.
-        pkgs.dix
+        dix
 
         # Limpeza sob demanda; argumentos extras vão para o nh clean
         # (cleanup --dry, cleanup --keep 1). Volumes do Podman ficam.
-        (pkgs.writeShellApplication {
+        (writeShellApplication {
           name = "cleanup";
           runtimeInputs = [ config.programs.nh.package ];
           text = ''
