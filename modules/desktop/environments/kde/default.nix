@@ -8,9 +8,10 @@
   };
 
   den.aspects.kde = {
-    nixos = { pkgs, ... }: {
+    nixos = { lib, pkgs, ... }: {
       services = {
-        displayManager.sddm.enable = true;
+        # Padrão do ambiente; um display manager escolhido pelo usuário o substitui.
+        displayManager.sddm.enable = lib.mkDefault true;
         desktopManager.plasma6.enable = true;
         orca.enable = false;
       };

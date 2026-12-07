@@ -22,6 +22,7 @@ in
       includes = with den.aspects; [
         den.batteries.primary-user
         (den.batteries.user-shell "fish")
+        ly
 
         dev
 
