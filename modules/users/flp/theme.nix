@@ -11,6 +11,13 @@ let
         size = 24;
       };
 
+      icons = {
+        enable = true;
+        package = pkgs.papirus-icon-theme;
+        dark = "Papirus-Dark";
+        light = "Papirus-Light";
+      };
+
       fonts = {
         monospace = {
           name = "JetBrainsMono Nerd Font";
